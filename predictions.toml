@@ -1,0 +1,905 @@
+# ex-ante — pre-registered predictions
+#
+# Author/subject: Claude (model id claude-opus-5-5), 2026-11-28.
+# Written before any of the computations in this repository existed or were run.
+# No tools, no web, no code execution were used to produce these numbers:
+# only recall and mental reasoning. The SHA-256 of this file was posted in the
+# conversation before any ground-truth code was written.
+#
+# Fields
+#   kind    recall   = the median is a number I believe I remember
+#           derive   = the median is something I worked out exactly in my head
+#           estimate = the median comes from approximate reasoning
+#   median  my median for the true value
+#   p50     central 50% interval [25th percentile, 75th percentile]
+#   p90     central 90% interval [5th percentile, 95th percentile]
+#   point / p_point (integer answers only): a specific value and my probability
+#           that the true answer is exactly that value
+#   basis   one line on where the number came from
+#
+# Intervals are closed. A degenerate interval [x, x] means I put enough mass on
+# exactly x that it is both quantiles.
+
+[meta]
+author = "Claude (claude-opus-5-5)"
+date = "2026-11-28"
+# Forecasts about my own performance, made at the same time as the items.
+# "stated" is what my item-level numbers imply if I am calibrated.
+# "gut" is what I actually expect to happen, allowing for errors I cannot see.
+stated_point_hit_rate = "mean of p_point (computed by the scorer)"
+gut_point_hit_rate = 0.85
+gut_coverage_p90_all = 0.88
+gut_coverage_p90_estimate = 0.80
+gut_coverage_p50_estimate = 0.45
+gut_coverage_p90_derive = 0.95
+gut_note = "I expect recall of famous constants to be near-perfect, a few misses among less-famous remembered values, and my estimate intervals to be somewhat too narrow, especially the number-theory asymptotics."
+
+# ───────────────────────────── recall ─────────────────────────────
+
+[[q]]
+id = "pi_1e7"
+kind = "recall"
+question = "Number of primes <= 10^7."
+median = 664579
+p50 = [664579, 664579]
+p90 = [664579, 664579]
+point = 664579
+p_point = 0.96
+basis = "memorized table value"
+
+[[q]]
+id = "prime_1e6th"
+kind = "recall"
+question = "The 1,000,000th prime."
+median = 15485863
+p50 = [15485863, 15485863]
+p90 = [15485863, 15485863]
+point = 15485863
+p_point = 0.96
+basis = "memorized"
+
+[[q]]
+id = "pi_2_32"
+kind = "recall"
+question = "Number of primes < 2^32."
+median = 203280221
+p50 = [203280221, 203280221]
+p90 = [203000000, 203500000]
+point = 203280221
+p_point = 0.85
+basis = "memory; li(2^32) ~ 2.033e8 is consistent"
+
+[[q]]
+id = "twin_1e6"
+kind = "recall"
+question = "Number of twin-prime pairs (p, p+2) with p+2 <= 10^6."
+median = 8169
+p50 = [8169, 8169]
+p90 = [8100, 8250]
+point = 8169
+p_point = 0.80
+basis = "memory; Hardy-Littlewood integral gives ~8200"
+
+[[q]]
+id = "carmichael_1e6"
+kind = "recall"
+question = "Number of Carmichael numbers < 10^6."
+median = 43
+p50 = [43, 43]
+p90 = [38, 50]
+point = 43
+p_point = 0.75
+basis = "memory"
+
+[[q]]
+id = "mertens_1e6"
+kind = "recall"
+question = "Mertens function M(10^6) = sum of mu(n) for n <= 10^6."
+median = 212
+p50 = [212, 212]
+p90 = [-340, 340]
+point = 212
+p_point = 0.75
+basis = "memory of the sequence M(10^k): -1, 1, 2, -23, -48, 212, 1037"
+
+[[q]]
+id = "squarefree_1e6"
+kind = "recall"
+question = "Number of squarefree integers n with 1 <= n <= 10^6."
+median = 607926
+p50 = [607926, 607926]
+p90 = [607850, 608000]
+point = 607926
+p_point = 0.70
+basis = "memory; 6/pi^2 * 10^6 = 607927.1"
+
+[[q]]
+id = "digitsum_3_100"
+kind = "recall"
+question = "Sum of the decimal digits of 3^100."
+median = 153
+p50 = [153, 153]
+p90 = [153, 233]
+point = 153
+p_point = 0.75
+basis = "recalled the 48-digit expansion; it ends in 001 (3^100 = 1 mod 1000), its digit sum is divisible by 9, leading digits match 10^0.7121"
+
+[[q]]
+id = "lpf_2_64_plus_1"
+kind = "recall"
+question = "Largest prime factor of 2^64 + 1."
+median = 67280421310721
+p50 = [67280421310721, 67280421310721]
+p90 = [67280421310721, 67280421310721]
+point = 67280421310721
+p_point = 0.92
+basis = "memory: 2^64+1 = 274177 * 67280421310721"
+
+[[q]]
+id = "palprimes_7"
+kind = "recall"
+question = "Number of palindromic primes with exactly 7 decimal digits."
+median = 668
+p50 = [668, 668]
+p90 = [600, 720]
+point = 668
+p_point = 0.80
+basis = "memory; heuristic 4000 candidates * 2.5/ln(3e6) ~ 668"
+
+[[q]]
+id = "maxgap_1e6"
+kind = "recall"
+question = "Largest difference between consecutive primes, both below 10^6."
+median = 114
+p50 = [114, 114]
+p90 = [112, 114]
+point = 114
+p_point = 0.90
+basis = "memory: gap 114 after 492113"
+
+[[q]]
+id = "partitions_200"
+kind = "recall"
+question = "p(200), the number of integer partitions of 200."
+median = 3972999029388
+p50 = [3972999029388, 3972999029388]
+p90 = [3972999029388, 3972999029388]
+point = 3972999029388
+p_point = 0.92
+basis = "memory (MacMahon / Hardy-Ramanujan)"
+
+[[q]]
+id = "catalan_20"
+kind = "recall"
+question = "The Catalan number C_20."
+median = 6564120420
+p50 = [6564120420, 6564120420]
+p90 = [6564120420, 6564120420]
+point = 6564120420
+p_point = 0.95
+basis = "memory; checked 21 * 6564120420 = 137846528820 = C(40,20)"
+
+[[q]]
+id = "bell_15"
+kind = "recall"
+question = "The Bell number B_15."
+median = 1382958545
+p50 = [1382958545, 1382958545]
+p90 = [1300000000, 1450000000]
+point = 1382958545
+p_point = 0.85
+basis = "memory"
+
+[[q]]
+id = "domino_8x8"
+kind = "recall"
+question = "Number of domino tilings of an 8x8 board."
+median = 12988816
+p50 = [12988816, 12988816]
+p90 = [12988816, 12988816]
+point = 12988816
+p_point = 0.95
+basis = "memory"
+
+[[q]]
+id = "queens_12"
+kind = "recall"
+question = "Number of solutions to the 12-queens problem."
+median = 14200
+p50 = [14200, 14200]
+p90 = [14200, 14200]
+point = 14200
+p_point = 0.92
+basis = "memory"
+
+[[q]]
+id = "saw_14"
+kind = "recall"
+question = "Number of 14-step self-avoiding walks on the square lattice starting at the origin."
+median = 2374444
+p50 = [2374444, 2374444]
+p90 = [2300000, 2450000]
+point = 2374444
+p_point = 0.75
+basis = "memory of the series 4, 12, 36, 100, 284, ...; mu^n n^(11/32) estimate ~2.3e6"
+
+[[q]]
+id = "trees_15"
+kind = "recall"
+question = "Number of unlabeled (non-isomorphic) free trees on 15 vertices."
+median = 7741
+p50 = [7741, 7741]
+p90 = [7000, 8500]
+point = 7741
+p_point = 0.80
+basis = "memory of the sequence ..., 1301, 3159, 7741"
+
+[[q]]
+id = "graphs_9"
+kind = "recall"
+question = "Number of non-isomorphic simple graphs on 9 vertices."
+median = 274668
+p50 = [274668, 274668]
+p90 = [270000, 280000]
+point = 274668
+p_point = 0.85
+basis = "memory: 1044, 12346, 274668"
+
+[[q]]
+id = "latin_reduced_6"
+kind = "recall"
+question = "Number of reduced Latin squares of order 6 (first row and column in natural order)."
+median = 9408
+p50 = [9408, 9408]
+p90 = [9408, 9408]
+point = 9408
+p_point = 0.90
+basis = "memory"
+
+[[q]]
+id = "petersen_spanning"
+kind = "recall"
+question = "Number of spanning trees of the Petersen graph."
+median = 2000
+p50 = [2000, 2000]
+p90 = [2000, 2000]
+point = 2000
+p_point = 0.92
+basis = "memory"
+
+[[q]]
+id = "petersen_3col"
+kind = "recall"
+question = "Number of proper vertex colorings of the Petersen graph using colors from {1,2,3}."
+median = 120
+p50 = [120, 120]
+p90 = [60, 240]
+point = 120
+p_point = 0.85
+basis = "recalled chromatic polynomial; evaluated at 3 it gives 6*20 = 120"
+
+[[q]]
+id = "q4_hamcycles"
+kind = "recall"
+question = "Number of Hamiltonian cycles (undirected, no distinguished start) in the 4-cube graph Q4."
+median = 1344
+p50 = [1344, 1344]
+p90 = [1000, 2000]
+point = 1344
+p_point = 0.80
+basis = "memory: 1, 6, 1344, 906545760"
+
+[[q]]
+id = "knight_5x5"
+kind = "recall"
+question = "Number of open knight's tours on a 5x5 board, counted as directed move sequences from any start square."
+median = 1728
+p50 = [1728, 1728]
+p90 = [1000, 2000]
+point = 1728
+p_point = 0.80
+basis = "memory"
+
+[[q]]
+id = "ttt_positions"
+kind = "recall"
+question = "Number of distinct tic-tac-toe positions reachable in legal play from the empty board (play stops at a win or a full board), including the empty board."
+median = 5478
+p50 = [5478, 5478]
+p90 = [5478, 5478]
+point = 5478
+p_point = 0.90
+basis = "memory"
+
+[[q]]
+id = "puzzle8_god"
+kind = "recall"
+question = "Maximum over solvable 8-puzzle configurations of the optimal number of moves to reach 1 2 3 / 4 5 6 / 7 8 _."
+median = 31
+p50 = [31, 31]
+p90 = [31, 31]
+point = 31
+p_point = 0.92
+basis = "memory"
+
+[[q]]
+id = "puzzle8_at_max"
+kind = "recall"
+question = "Number of 8-puzzle configurations at that maximum distance from 1 2 3 / 4 5 6 / 7 8 _."
+median = 2
+p50 = [2, 2]
+p90 = [1, 4]
+point = 2
+p_point = 0.70
+basis = "memory"
+
+[[q]]
+id = "cube2_qtm"
+kind = "recall"
+question = "God's number for the 2x2x2 cube in the quarter-turn metric."
+median = 14
+p50 = [14, 14]
+p90 = [14, 14]
+point = 14
+p_point = 0.90
+basis = "memory (11 in half-turn metric)"
+
+[[q]]
+id = "max100_normals"
+kind = "recall"
+question = "Expected maximum of 100 iid standard normal variables."
+median = 2.50759
+p50 = [2.5070, 2.5082]
+p90 = [2.500, 2.515]
+basis = "memory; Blom approximation ~2.50"
+
+[[q]]
+id = "polya_3d"
+kind = "recall"
+question = "Probability that simple random walk on Z^3 ever returns to its starting point."
+median = 0.340537
+p50 = [0.34053, 0.34054]
+p90 = [0.3400, 0.3410]
+basis = "memory (Polya's constant)"
+
+[[q]]
+id = "cube_mean_dist"
+kind = "recall"
+question = "Mean distance between two independent uniform random points in the unit cube."
+median = 0.661707
+p50 = [0.66170, 0.66171]
+p90 = [0.6610, 0.6625]
+basis = "memory (Robbins constant)"
+
+[[q]]
+id = "circle_lattice_100"
+kind = "recall"
+question = "Number of integer points (x, y) with x^2 + y^2 <= 100^2."
+median = 31417
+p50 = [31417, 31417]
+p90 = [31380, 31460]
+point = 31417
+p_point = 0.70
+basis = "memory; pi*10^4 = 31415.9"
+
+[[q]]
+id = "py_seed42"
+kind = "recall"
+question = "Value returned by random.random() immediately after random.seed(42) in CPython 3."
+median = 0.6394267984578837
+p50 = [0.639426, 0.639427]
+p90 = [0.5, 0.64]
+basis = "memory"
+
+[[q]]
+id = "collatz_max_1e7"
+kind = "recall"
+question = "Maximum over 1 <= n < 10^7 of the number of Collatz steps (n -> n/2 or 3n+1) needed to reach 1."
+median = 685
+p50 = [685, 685]
+p90 = [600, 720]
+point = 685
+p_point = 0.75
+basis = "memory: n = 8400511 takes 685 steps"
+
+[[q]]
+id = "rpent_2000"
+kind = "recall"
+question = "Population of the R-pentomino in Conway's Life (B3/S23, unbounded plane) after 2000 generations."
+median = 116
+p50 = [116, 116]
+p90 = [100, 130]
+point = 116
+p_point = 0.85
+basis = "memory: stabilizes at generation 1103 with 116 cells including 6 gliders"
+
+[[q]]
+id = "npn4"
+kind = "recall"
+question = "Number of NPN equivalence classes of 4-input Boolean functions (input permutation, input negation, output negation)."
+median = 222
+p50 = [222, 222]
+p90 = [200, 402]
+point = 222
+p_point = 0.85
+basis = "memory from logic synthesis"
+
+[[q]]
+id = "lookandsay_40"
+kind = "recall"
+question = "Length of the 40th term of the look-and-say sequence whose 1st term is '1'."
+median = 63138
+p50 = [63138, 63138]
+p90 = [62000, 64500]
+point = 63138
+p_point = 0.85
+basis = "memory of the length sequence ..., 37158, 48410, 63138; ratio ~ Conway's constant"
+
+[[q]]
+id = "chebyshev_bias_1e6"
+kind = "recall"
+question = "pi(10^6; 4, 3) - pi(10^6; 4, 1): primes <= 10^6 that are 3 mod 4 minus those that are 1 mod 4."
+median = 147
+p50 = [100, 147]
+p90 = [-2, 202]
+point = 147
+p_point = 0.50
+basis = "half-remembered counts 39322 and 39175 (they sum to 78497 = pi(10^6) - 1); otherwise a bias of order sqrt(x)/ln x"
+
+[[q]]
+id = "coprime_1000"
+kind = "recall"
+question = "Fraction of ordered pairs (a, b) in [1,1000]^2 with gcd(a, b) = 1."
+median = 0.608383
+p50 = [0.60835, 0.60842]
+p90 = [0.6078, 0.6090]
+basis = "half-remembered totient sum 304192 for N = 1000; 2*304192 - 1 = 608383; 6/pi^2 = 0.6079"
+
+[[q]]
+id = "gnp10_connected"
+kind = "recall"
+question = "Exact probability that the random graph G(10, 1/2) is connected."
+median = 0.980449
+p50 = [0.98044, 0.98046]
+p90 = [0.9803, 0.9806]
+basis = "remembered 34496488594816 connected labeled graphs on 10 vertices, / 2^45; isolated-vertex estimate agrees"
+
+# ───────────────────────────── derive ─────────────────────────────
+
+[[q]]
+id = "divisors_10fact"
+kind = "derive"
+question = "Number of positive divisors of 10!."
+median = 270
+p50 = [270, 270]
+p90 = [270, 270]
+point = 270
+p_point = 0.98
+basis = "10! = 2^8 3^4 5^2 7, so 9*5*3*2"
+
+[[q]]
+id = "min_1000_divisors"
+kind = "derive"
+question = "Smallest positive integer with exactly 1000 positive divisors."
+median = 810810000
+p50 = [810810000, 810810000]
+p90 = [500000000, 810810000]
+point = 810810000
+p_point = 0.88
+basis = "exponents (4,4,4,1,1,1): 2^4 3^4 5^4 7 11 13; checked the other factorizations of 1000"
+
+[[q]]
+id = "zeros_1000fact"
+kind = "derive"
+question = "Number of trailing zeros of 1000!."
+median = 249
+p50 = [249, 249]
+p90 = [249, 249]
+point = 249
+p_point = 0.98
+basis = "200 + 40 + 8 + 1"
+
+[[q]]
+id = "digits_1000fact"
+kind = "derive"
+question = "Number of decimal digits of 1000!."
+median = 2568
+p50 = [2568, 2568]
+p90 = [2568, 2568]
+point = 2568
+p_point = 0.95
+basis = "Stirling: log10(1000!) ~ 2567.6"
+
+[[q]]
+id = "perfect_powers_1e6"
+kind = "derive"
+question = "Number of integers n with 1 < n <= 10^6 of the form a^b with integers a >= 2, b >= 2."
+median = 1110
+p50 = [1110, 1110]
+p90 = [1105, 1112]
+point = 1110
+p_point = 0.88
+basis = "999 squares + 90 cubes + 11 fifth + 5 seventh + 2 + 1 + 1 + 1"
+
+[[q]]
+id = "pow17_mod1000"
+kind = "derive"
+question = "17^17 mod 1000."
+median = 177
+p50 = [177, 177]
+p90 = [177, 177]
+point = 177
+p_point = 0.95
+basis = "repeated squaring by hand"
+
+[[q]]
+id = "derangements_12"
+kind = "derive"
+question = "Number of derangements of 12 elements."
+median = 176214841
+p50 = [176214841, 176214841]
+p90 = [176214841, 176214841]
+point = 176214841
+p_point = 0.93
+basis = "round(12!/e)"
+
+[[q]]
+id = "necklaces_12_3"
+kind = "derive"
+question = "Number of 3-colored necklaces of length 12, up to rotation."
+median = 44368
+p50 = [44368, 44368]
+p90 = [44368, 44368]
+point = 44368
+p_point = 0.92
+basis = "(1/12) sum phi(d) 3^(12/d)"
+
+[[q]]
+id = "bracelets_12_3"
+kind = "derive"
+question = "Number of 3-colored bracelets of length 12, up to rotation and reflection."
+median = 22913
+p50 = [22913, 22913]
+p90 = [22800, 23000]
+point = 22913
+p_point = 0.88
+basis = "N/2 + (k+1) k^(n/2) / 4 = 22184 + 729"
+
+[[q]]
+id = "spanning_q4"
+kind = "derive"
+question = "Number of spanning trees of the 4-cube graph Q4."
+median = 42467328
+p50 = [42467328, 42467328]
+p90 = [40000000, 45000000]
+point = 42467328
+p_point = 0.88
+basis = "2^(2^n-n-1) prod k^C(n,k), checked on Q3 = 384"
+
+[[q]]
+id = "hhthh_wait"
+kind = "derive"
+question = "Expected number of fair coin flips until the pattern HHTHH first appears."
+median = 38
+p50 = [38, 38]
+p90 = [38, 38]
+point = 38
+p_point = 0.95
+basis = "overlap sum 32 + 4 + 2"
+
+[[q]]
+id = "bridge_void"
+kind = "derive"
+question = "Probability that a random 13-card hand from a 52-card deck has at least one void suit."
+median = 0.0510655
+p50 = [0.05105, 0.05108]
+p90 = [0.0509, 0.0512]
+basis = "inclusion-exclusion with remembered binomials"
+
+[[q]]
+id = "distinct_rolls"
+kind = "derive"
+question = "Expected number of distinct faces seen in 100 rolls of a fair 100-sided die."
+median = 63.3968
+p50 = [63.3965, 63.3970]
+p90 = [63.39, 63.40]
+basis = "100 (1 - 0.99^100)"
+
+[[q]]
+id = "ballot_20"
+kind = "derive"
+question = "Probability that a simple +-1 random walk of 20 steps never goes below 0."
+median = 0.176197
+p50 = [0.17619, 0.17620]
+p90 = [0.1755, 0.1770]
+basis = "C(20,10) / 2^20"
+
+[[q]]
+id = "ball10"
+kind = "derive"
+question = "Volume of the unit ball in 10 dimensions."
+median = 2.550164
+p50 = [2.5501, 2.5502]
+p90 = [2.549, 2.551]
+basis = "pi^5 / 120"
+
+[[q]]
+id = "ball_threshold"
+kind = "derive"
+question = "Smallest dimension n in which the volume of the unit n-ball is below 10^-6."
+median = 34
+p50 = [34, 34]
+p90 = [34, 34]
+point = 34
+p_point = 0.93
+basis = "Stirling for log Gamma: V_33 ~ 1.9e-6, V_34 ~ 8e-7"
+
+[[q]]
+id = "ellipse_perimeter"
+kind = "derive"
+question = "Perimeter of the ellipse with semi-axes 2 and 1."
+median = 9.688448
+p50 = [9.68844, 9.68846]
+p90 = [9.6884, 9.6885]
+basis = "Gauss-Kummer series in h = 1/9 (Ramanujan I gives 9.688421, an underestimate)"
+
+[[q]]
+id = "square_mean_dist"
+kind = "derive"
+question = "Mean distance between two independent uniform random points in the unit square."
+median = 0.521405
+p50 = [0.52140, 0.52141]
+p90 = [0.5213, 0.5215]
+basis = "(2 + sqrt2 + 5 ln(1+sqrt2)) / 15"
+
+[[q]]
+id = "sophomore"
+kind = "derive"
+question = "Integral from 0 to 1 of x^x dx."
+median = 0.783431
+p50 = [0.78343, 0.78344]
+p90 = [0.7833, 0.7835]
+basis = "sum of (-1)^(n+1) n^-n"
+
+[[q]]
+id = "xx_equals_10"
+kind = "derive"
+question = "The real x > 1 with x^x = 10."
+median = 2.506184
+p50 = [2.50617, 2.50620]
+p90 = [2.5061, 2.5063]
+basis = "one Newton step from 2.5 on x ln x = ln 10"
+
+[[q]]
+id = "sort_reversed_1000"
+kind = "derive"
+question = "Number of < comparisons CPython's sorted() makes on [1000, 999, ..., 1]."
+median = 999
+p50 = [999, 999]
+p90 = [999, 2000]
+point = 999
+p_point = 0.85
+basis = "timsort detects one strictly descending run and reverses it"
+
+[[q]]
+id = "hanoi4_10"
+kind = "derive"
+question = "Minimum number of moves to transfer 10 disks between pegs in Tower of Hanoi with 4 pegs."
+median = 49
+p50 = [49, 49]
+p90 = [49, 49]
+point = 49
+p_point = 0.90
+basis = "Frame-Stewart numbers 1,3,5,9,13,17,25,33,41,49 (optimal for 4 pegs)"
+
+[[q]]
+id = "zeta_zeros_1000"
+kind = "derive"
+question = "Number of zeros of the Riemann zeta function with 0 < Im(s) < 1000."
+median = 649
+p50 = [649, 649]
+p90 = [648, 650]
+point = 649
+p_point = 0.80
+basis = "Riemann-von Mangoldt gives 648.6 + S(T); I also remember 649"
+
+[[q]]
+id = "fib10000_digits"
+kind = "derive"
+question = "Number of decimal digits of the Fibonacci number F_10000 (F_1 = F_2 = 1)."
+median = 2090
+p50 = [2090, 2090]
+p90 = [2090, 2090]
+point = 2090
+p_point = 0.95
+basis = "10000 log10(phi) - log10(sqrt5) = 2089.53"
+
+# ──────────────────────────── estimate ────────────────────────────
+
+[[q]]
+id = "primes_window_1e12"
+kind = "estimate"
+question = "Number of primes p with 10^12 <= p < 10^12 + 10^6."
+median = 36190
+p50 = [36080, 36300]
+p90 = [35930, 36450]
+basis = "10^6 / ln(10^12); fluctuation SD ~160"
+
+[[q]]
+id = "two_squares_1e6"
+kind = "estimate"
+question = "Number of n with 1 <= n <= 10^6 expressible as a^2 + b^2 with integers a, b >= 0."
+median = 215000
+p50 = [213800, 216200]
+p90 = [210000, 220000]
+basis = "Landau-Ramanujan with second-order term: 205605 * (1 + 0.582/ln x)"
+
+[[q]]
+id = "primes_n2p1_1e4"
+kind = "estimate"
+question = "Number of n with 1 <= n <= 10^4 such that n^2 + 1 is prime."
+median = 850
+p50 = [832, 870]
+p90 = [805, 900]
+basis = "Hardy-Littlewood conjecture F: 0.6864 * li(10^4) ~ 855"
+
+[[q]]
+id = "recip_primes_1e6"
+kind = "estimate"
+question = "Sum of 1/p over primes p <= 10^6."
+median = 2.8874
+p50 = [2.8873, 2.8875]
+p90 = [2.8871, 2.8877]
+basis = "lnln x + Meissel-Mertens 0.26150 = 2.88729, plus ~1e-4 from pi(x) < li(x)"
+
+[[q]]
+id = "divisor_sum_1e6"
+kind = "estimate"
+question = "Sum of d(n) (number of divisors) over 1 <= n <= 10^6."
+median = 13969987
+p50 = [13969913, 13970034]
+p90 = [13969825, 13970059]
+point = 13970034
+p_point = 0.30
+basis = "x ln x + (2 gamma - 1) x = 13969942 plus error; faint memory of 13970034"
+
+[[q]]
+id = "popcount_3_100"
+kind = "estimate"
+question = "Number of 1 bits in the binary representation of 3^100."
+median = 80
+p50 = [76, 85]
+p90 = [70, 91]
+basis = "159 bits, ends fixed at 1, rest ~ Binomial(157, 1/2)"
+
+[[q]]
+id = "lis_1000"
+kind = "estimate"
+question = "Expected length of the longest increasing subsequence of a uniform random permutation of 1000 (truth = mean of 20000 seeded trials)."
+median = 57.7
+p50 = [57.4, 58.0]
+p90 = [56.8, 58.6]
+basis = "2 sqrt(n) - 1.7711 n^(1/6) = 57.6"
+
+[[q]]
+id = "logistic_1000"
+kind = "estimate"
+question = "x_1000 for x_{n+1} = 3.7 x_n (1 - x_n), x_0 = 0.5, in IEEE double arithmetic (Python floats)."
+median = 0.65
+p50 = [0.45, 0.83]
+p90 = [0.28, 0.92]
+basis = "chaotic: guess from the invariant density on [0.257, 0.925]"
+
+[[q]]
+id = "sha_fraction"
+kind = "estimate"
+question = "First 32 bits of SHA-256(b'ex-ante') as a fraction of 2^32."
+median = 0.5
+p50 = [0.25, 0.75]
+p90 = [0.05, 0.95]
+basis = "no information: uniform"
+
+[[q]]
+id = "py_seed2026"
+kind = "estimate"
+question = "Value of random.random() immediately after random.seed(2026) in CPython 3."
+median = 0.5
+p50 = [0.25, 0.75]
+p90 = [0.05, 0.95]
+basis = "no information: uniform"
+
+[[q]]
+id = "rpent_1000"
+kind = "estimate"
+question = "Population of the R-pentomino in Conway's Life (B3/S23, unbounded plane) after 1000 generations."
+median = 200
+p50 = [165, 240]
+p90 = [130, 290]
+basis = "peak ~319 near generation 821, final 116 at 1103; somewhere in between"
+
+[[q]]
+id = "sort_random_1000"
+kind = "estimate"
+question = "Number of < comparisons CPython's sorted() makes on list(range(1000)) shuffled by random.seed(0); random.shuffle."
+median = 8750
+p50 = [8650, 8850]
+p90 = [8500, 9000]
+basis = "16 binary-insertion runs of ~63 (~300 each) + 4 merge levels (~990 each); lower bound log2(1000!) = 8530"
+
+[[q]]
+id = "pi_first_00000"
+kind = "estimate"
+question = "Position of the first occurrence of '00000' in the decimal digits of pi (position 1 = first digit after the point)."
+median = 29000
+p50 = [17534, 106000]
+p90 = [8900, 285000]
+point = 17534
+p_point = 0.35
+basis = "mixture: 35% on a faint memory of 17534, else geometric with mean 111110"
+
+[[q]]
+id = "pi_first_12345"
+kind = "estimate"
+question = "Position of the first occurrence of '12345' in the decimal digits of pi (position 1 = first digit after the point)."
+median = 49702
+p50 = [40500, 110000]
+p90 = [6900, 270000]
+point = 49702
+p_point = 0.25
+basis = "mixture: 25% on a faint memory of 49702, else geometric with mean 10^5"
+
+[[q]]
+id = "odd_digit_primes_1e6"
+kind = "estimate"
+question = "Number of primes below 10^6 all of whose decimal digits are odd."
+median = 3140
+p50 = [3090, 3190]
+p90 = [3010, 3270]
+basis = "sum over digit lengths of 4*5^(d-1) * 2.5/ln(5.5*10^(d-1))"
+
+[[q]]
+id = "mult_table_1000"
+kind = "estimate"
+question = "Number of distinct products a*b with 1 <= a, b <= 1000."
+median = 248083
+p50 = [240000, 258000]
+p90 = [225000, 280000]
+point = 248083
+p_point = 0.35
+basis = "faint memory of 248083; Erdos multiplication-table problem, ~N^2/4 at this size"
+
+[[q]]
+id = "smooth_100_1e6"
+kind = "estimate"
+question = "Number of n with 1 <= n <= 10^6 whose prime factors are all <= 100 (n = 1 included)."
+median = 60000
+p50 = [55000, 66000]
+p90 = [48000, 75000]
+basis = "Dickman rho(3) = 0.0486 with first-order de Bruijn correction ~1.19"
+
+[[q]]
+id = "triplets_1e6"
+kind = "estimate"
+question = "Number of p with p + 6 <= 10^6 such that p, p+2, p+6 are all prime."
+median = 1435
+p50 = [1400, 1470]
+p90 = [1350, 1520]
+basis = "Hardy-Littlewood constant 2.858 times integral of 1/ln^3 t (~503)"
+
+[[q]]
+id = "collatz_mean_1e6"
+kind = "estimate"
+question = "Mean number of Collatz steps to reach 1, over n = 1 .. 10^6."
+median = 132
+p50 = [128, 136]
+p90 = [122, 142]
+basis = "random model: ~10.43 ln n steps, averaged ln n ~ 12.8"
+
+[[q]]
+id = "two_cubes_1e6"
+kind = "estimate"
+question = "Number of distinct n <= 10^6 of the form a^3 + b^3 with integers 1 <= a <= b."
+median = 4365
+p50 = [4335, 4395]
+p90 = [4290, 4440]
+basis = "area 0.8833 N^(2/3), lattice and diagonal corrections ~4406, minus ~43 taxicab duplicates"
