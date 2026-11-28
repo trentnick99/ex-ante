@@ -1,0 +1,151 @@
+{
+ "two_squares_1e6": {
+  "value": 216341,
+  "first_value": 216341,
+  "method": "Fermat's two-squares theorem: every prime 3 mod 4 to an even power (spf factorization)",
+  "group": "miss",
+  "agree": true
+ },
+ "lis_1000": {
+  "value": 58.16505,
+  "se": 0.01864451141127834,
+  "first_value": 58.1919,
+  "method": "fresh Monte Carlo with a different seed (random.Random(1), 20000 trials); LIS code checked against O(n^2) DP",
+  "group": "miss",
+  "agree": true
+ },
+ "sha_fraction": {
+  "value": 0.13608067366294563,
+  "first_value": 0.13608067366294563,
+  "method": "hashlib digest bytes via int.from_bytes",
+  "group": "miss",
+  "agree": true
+ },
+ "py_seed2026": {
+  "value": 0.11911988496396309,
+  "first_value": 0.11911988496396309,
+  "method": "fresh interpreter subprocess",
+  "group": "miss",
+  "agree": true
+ },
+ "odd_digit_primes_1e6": {
+  "value": 3217,
+  "first_value": 3217,
+  "method": "enumerate all 19530 odd-digit numbers below 10^6, Miller-Rabin each",
+  "group": "miss",
+  "agree": true
+ },
+ "smooth_100_1e6": {
+  "value": 72271,
+  "first_value": 72271,
+  "method": "generate all 100-smooth numbers <= 10^6 by multiplying primes recursively",
+  "group": "miss",
+  "agree": true
+ },
+ "triplets_1e6": {
+  "value": 1393,
+  "first_value": 1393,
+  "method": "Miller-Rabin on p, p+2, p+6 for every p below 10^6",
+  "group": "miss",
+  "agree": true
+ },
+ "ball_threshold": {
+  "value": 34,
+  "first_value": 34,
+  "method": "closed form pi^(n/2) / Gamma(n/2 + 1) via lgamma",
+  "group": "sample",
+  "agree": true
+ },
+ "catalan_20": {
+  "value": 6564120420,
+  "first_value": 6564120420,
+  "method": "closed form C(40,20) / 21",
+  "group": "sample",
+  "agree": true
+ },
+ "coprime_1000": {
+  "value": 0.608383,
+  "first_value": 0.608383,
+  "method": "2 * sum of Euler phi(k) for k <= 1000, minus 1 (totient sieve)",
+  "group": "sample",
+  "agree": true
+ },
+ "cube_mean_dist": {
+  "value": 0.6617071822671763,
+  "first_value": 0.6617071822671765,
+  "method": "Robbins' closed form, evaluated in mpmath",
+  "group": "sample",
+  "agree": true
+ },
+ "latin_reduced_6": {
+  "value": 9408,
+  "first_value": 9408,
+  "method": "row-by-row backtracking over permutations (different search order)",
+  "group": "sample",
+  "agree": true
+ },
+ "pi_1e7": {
+  "value": 664579,
+  "first_value": 664579,
+  "method": "C segmented sieve (compute/c/primecount.c)",
+  "group": "sample",
+  "agree": true
+ },
+ "polya_3d": {
+  "value": 0.34053732955099913,
+  "first_value": 0.34053732955099913,
+  "method": "Watson's closed form with Gamma(1/24) Gamma(5/24) Gamma(7/24) Gamma(11/24)",
+  "group": "sample",
+  "agree": true
+ },
+ "popcount_3_100": {
+  "value": 85,
+  "first_value": 85,
+  "method": "shift-and-mask loop",
+  "group": "sample",
+  "agree": true
+ },
+ "sophomore": {
+  "value": 0.7834305107121344,
+  "first_value": 0.7834305107121344,
+  "method": "series sum of (-1)^(n+1) n^(-n) (mpmath nsum)",
+  "group": "sample",
+  "agree": true
+ },
+ "xx_equals_10": {
+  "value": 2.5061841455887692,
+  "first_value": 2.5061841455887692,
+  "method": "Lambert W: x = exp(W(ln 10))",
+  "group": "sample",
+  "agree": true
+ },
+ "pi_2_32": {
+  "value": 203280221,
+  "first_value": 203280221,
+  "method": "Lucy_Hedgehog prime-counting algorithm (no sieve over [0, 2^32))",
+  "group": "sample",
+  "agree": true
+ },
+ "q4_hamcycles": {
+  "value": 1344,
+  "first_value": 1344,
+  "method": "Held-Karp subset DP counting Hamiltonian paths from vertex 0",
+  "group": "sample",
+  "agree": true
+ },
+ "rpent_1000": {
+  "value": 156,
+  "also_gen_2000": 116,
+  "first_value": 156,
+  "method": "numpy array Life (shifted-slice neighbour sums) on a 1600x1600 dead-boundary grid",
+  "group": "miss",
+  "agree": true
+ },
+ "zeta_zeros_1000": {
+  "value": 649,
+  "first_value": 649,
+  "method": "sign changes of Riemann-Siegel Z(t) on a 0.01 grid over (0, 1000)",
+  "group": "extra",
+  "agree": true
+ }
+}

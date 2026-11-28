@@ -1,0 +1,1970 @@
+{
+ "summary": {
+  "recall": {
+   "n": 40,
+   "cov50": 1.0,
+   "cov50_k": 40,
+   "cov50_ci": [
+    0.9123754607496077,
+    1.0
+   ],
+   "cov90": 1.0,
+   "cov90_k": 40,
+   "cov90_ci": [
+    0.9123754607496077,
+    1.0
+   ],
+   "n_point": 34,
+   "point_hits": 34,
+   "mean_p_point": 0.8329411764705883,
+   "point_hit_rate": 1.0,
+   "point_hit_ci": [
+    0.8984820937803899,
+    1.0
+   ],
+   "brier": 0.037358823529411764,
+   "brier_if_all_1": 0.0,
+   "mean_log2_score": -0.27485518671008574
+  },
+  "derive": {
+   "n": 24,
+   "cov50": 1.0,
+   "cov50_k": 24,
+   "cov50_ci": [
+    0.8620194241710247,
+    1.0
+   ],
+   "cov90": 1.0,
+   "cov90_k": 24,
+   "cov90_ci": [
+    0.8620194241710247,
+    1.0
+   ],
+   "n_point": 16,
+   "point_hits": 16,
+   "mean_p_point": 0.913125,
+   "point_hit_rate": 1.0,
+   "point_hit_ci": [
+    0.8063865817272802,
+    1.0
+   ],
+   "brier": 0.00981875,
+   "brier_if_all_1": 0.0,
+   "mean_log2_score": -0.133129920916524
+  },
+  "estimate": {
+   "n": 20,
+   "cov50": 0.6,
+   "cov50_k": 12,
+   "cov50_ci": [
+    0.3865779423152061,
+    0.7811960325858074
+   ],
+   "cov90": 1.0,
+   "cov90_k": 20,
+   "cov90_ci": [
+    0.8388698745050667,
+    1.0
+   ],
+   "n_point": 4,
+   "point_hits": 4,
+   "mean_p_point": 0.3125,
+   "point_hit_rate": 1.0,
+   "point_hit_ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "brier": 0.474375,
+   "brier_if_all_1": 0.0,
+   "mean_log2_score": -1.6915279849564306,
+   "prob_zero_p90_misses_if_calibrated": 0.12157665459056935,
+   "above_median": 8,
+   "below_median": 10,
+   "median_z90": 0.45454545454545453
+  },
+  "all": {
+   "n": 84,
+   "cov50": 0.9047619047619048,
+   "cov50_k": 76,
+   "cov50_ci": [
+    0.8231718131587017,
+    0.9509488768105155
+   ],
+   "cov90": 1.0,
+   "cov90_k": 84,
+   "cov90_ci": [
+    0.9562667346678565,
+    0.9999999999999999
+   ],
+   "n_point": 54,
+   "point_hits": 54,
+   "mean_p_point": 0.8181481481481482,
+   "point_hit_rate": 1.0,
+   "point_hit_ci": [
+    0.9335841332189981,
+    1.0
+   ],
+   "brier": 0.061570370370370366,
+   "brier_if_all_1": 0.0,
+   "mean_log2_score": -0.33780124115987076,
+   "expected_point_misses": 9.82,
+   "prob_all_points_hit_if_calibrated": 3.2272415122804217e-06
+  },
+  "meta": {
+   "author": "Claude (claude-opus-5-5)",
+   "date": "2026-11-28",
+   "stated_point_hit_rate": "mean of p_point (computed by the scorer)",
+   "gut_point_hit_rate": 0.85,
+   "gut_coverage_p90_all": 0.88,
+   "gut_coverage_p90_estimate": 0.8,
+   "gut_coverage_p50_estimate": 0.45,
+   "gut_coverage_p90_derive": 0.95,
+   "gut_note": "I expect recall of famous constants to be near-perfect, a few misses among less-famous remembered values, and my estimate intervals to be somewhat too narrow, especially the number-theory asymptotics."
+  }
+ },
+ "items": [
+  {
+   "id": "pi_1e7",
+   "kind": "recall",
+   "question": "Number of primes <= 10^7.",
+   "truth": 664579,
+   "median": 664579,
+   "p50": [
+    664579,
+    664579
+   ],
+   "p90": [
+    664579,
+    664579
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "numpy sieve of Eratosthenes",
+   "point": 664579,
+   "p_point": 0.96,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.0
+  },
+  {
+   "id": "prime_1e6th",
+   "kind": "recall",
+   "question": "The 1,000,000th prime.",
+   "truth": 15485863,
+   "median": 15485863,
+   "p50": [
+    15485863,
+    15485863
+   ],
+   "p90": [
+    15485863,
+    15485863
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "sieve to 1.6e7, index 999999",
+   "point": 15485863,
+   "p_point": 0.96,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.0
+  },
+  {
+   "id": "pi_2_32",
+   "kind": "recall",
+   "question": "Number of primes < 2^32.",
+   "truth": 203280221,
+   "median": 203280221,
+   "p50": [
+    203280221,
+    203280221
+   ],
+   "p90": [
+    203000000,
+    203500000
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "segmented odd-only sieve in C (compute/c/primecount.c)",
+   "point": 203280221,
+   "p_point": 0.85,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.002459658876502304
+  },
+  {
+   "id": "twin_1e6",
+   "kind": "recall",
+   "question": "Number of twin-prime pairs (p, p+2) with p+2 <= 10^6.",
+   "truth": 8169,
+   "median": 8169,
+   "p50": [
+    8169,
+    8169
+   ],
+   "p90": [
+    8100,
+    8250
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "sieve; count p with p, p+2 prime and p+2 <= 10^6",
+   "point": 8169,
+   "p_point": 0.8,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.01836210062431142
+  },
+  {
+   "id": "carmichael_1e6",
+   "kind": "recall",
+   "question": "Number of Carmichael numbers < 10^6.",
+   "truth": 43,
+   "median": 43,
+   "p50": [
+    43,
+    43
+   ],
+   "p90": [
+    38,
+    50
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "smallest-prime-factor sieve + Korselt's criterion",
+   "point": 43,
+   "p_point": 0.75,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.27906976744186046
+  },
+  {
+   "id": "mertens_1e6",
+   "kind": "recall",
+   "question": "Mertens function M(10^6) = sum of mu(n) for n <= 10^6.",
+   "truth": 212,
+   "median": 212,
+   "p50": [
+    212,
+    212
+   ],
+   "p90": [
+    -340,
+    340
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "linear sieve for the Mobius function, then sum",
+   "point": 212,
+   "p_point": 0.75,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 3.207547169811321
+  },
+  {
+   "id": "squarefree_1e6",
+   "kind": "recall",
+   "question": "Number of squarefree integers n with 1 <= n <= 10^6.",
+   "truth": 607926,
+   "median": 607926,
+   "p50": [
+    607926,
+    607926
+   ],
+   "p90": [
+    607850,
+    608000
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "mark multiples of p^2, count the rest (independent of Mobius)",
+   "point": 607926,
+   "p_point": 0.7,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.00024674055723887447
+  },
+  {
+   "id": "digitsum_3_100",
+   "kind": "recall",
+   "question": "Sum of the decimal digits of 3^100.",
+   "truth": 153,
+   "median": 153,
+   "p50": [
+    153,
+    153
+   ],
+   "p90": [
+    153,
+    233
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "big-integer arithmetic",
+   "point": 153,
+   "p_point": 0.75,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.5228758169934641
+  },
+  {
+   "id": "lpf_2_64_plus_1",
+   "kind": "recall",
+   "question": "Largest prime factor of 2^64 + 1.",
+   "truth": 67280421310721,
+   "median": 67280421310721,
+   "p50": [
+    67280421310721,
+    67280421310721
+   ],
+   "p90": [
+    67280421310721,
+    67280421310721
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "Pollard-Brent rho + deterministic Miller-Rabin, product checked",
+   "point": 67280421310721,
+   "p_point": 0.92,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.0
+  },
+  {
+   "id": "palprimes_7",
+   "kind": "recall",
+   "question": "Number of palindromic primes with exactly 7 decimal digits.",
+   "truth": 668,
+   "median": 668,
+   "p50": [
+    668,
+    668
+   ],
+   "p90": [
+    600,
+    720
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "generate all 7-digit palindromes, test with sieve to 10^7",
+   "point": 668,
+   "p_point": 0.8,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.17964071856287425
+  },
+  {
+   "id": "maxgap_1e6",
+   "kind": "recall",
+   "question": "Largest difference between consecutive primes, both below 10^6.",
+   "truth": 114,
+   "median": 114,
+   "p50": [
+    114,
+    114
+   ],
+   "p90": [
+    112,
+    114
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "max difference of consecutive primes below 10^6",
+   "point": 114,
+   "p_point": 0.9,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.017543859649122806
+  },
+  {
+   "id": "partitions_200",
+   "kind": "recall",
+   "question": "p(200), the number of integer partitions of 200.",
+   "truth": 3972999029388,
+   "median": 3972999029388,
+   "p50": [
+    3972999029388,
+    3972999029388
+   ],
+   "p90": [
+    3972999029388,
+    3972999029388
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "coin-change DP over parts 1..200",
+   "point": 3972999029388,
+   "p_point": 0.92,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.0
+  },
+  {
+   "id": "catalan_20",
+   "kind": "recall",
+   "question": "The Catalan number C_20.",
+   "truth": 6564120420,
+   "median": 6564120420,
+   "p50": [
+    6564120420,
+    6564120420
+   ],
+   "p90": [
+    6564120420,
+    6564120420
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "convolution recurrence C_{n+1} = sum C_i C_{n-i}",
+   "point": 6564120420,
+   "p_point": 0.95,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.0
+  },
+  {
+   "id": "bell_15",
+   "kind": "recall",
+   "question": "The Bell number B_15.",
+   "truth": 1382958545,
+   "median": 1382958545,
+   "p50": [
+    1382958545,
+    1382958545
+   ],
+   "p90": [
+    1300000000,
+    1450000000
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "Bell triangle (B_0 = 1)",
+   "point": 1382958545,
+   "p_point": 0.85,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.10846312099687702
+  },
+  {
+   "id": "domino_8x8",
+   "kind": "recall",
+   "question": "Number of domino tilings of an 8x8 board.",
+   "truth": 12988816,
+   "median": 12988816,
+   "p50": [
+    12988816,
+    12988816
+   ],
+   "p90": [
+    12988816,
+    12988816
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "broken-profile dynamic programming (independent of Kasteleyn's formula)",
+   "point": 12988816,
+   "p_point": 0.95,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.0
+  },
+  {
+   "id": "queens_12",
+   "kind": "recall",
+   "question": "Number of solutions to the 12-queens problem.",
+   "truth": 14200,
+   "median": 14200,
+   "p50": [
+    14200,
+    14200
+   ],
+   "p90": [
+    14200,
+    14200
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "bitmask backtracking",
+   "point": 14200,
+   "p_point": 0.92,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.0
+  },
+  {
+   "id": "saw_14",
+   "kind": "recall",
+   "question": "Number of 14-step self-avoiding walks on the square lattice starting at the origin.",
+   "truth": 2374444,
+   "median": 2374444,
+   "p50": [
+    2374444,
+    2374444
+   ],
+   "p90": [
+    2300000,
+    2450000
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "depth-first enumeration in C (compute/c/saw.c)",
+   "point": 2374444,
+   "p_point": 0.75,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.06317268379460624
+  },
+  {
+   "id": "trees_15",
+   "kind": "recall",
+   "question": "Number of unlabeled (non-isomorphic) free trees on 15 vertices.",
+   "truth": 7741,
+   "median": 7741,
+   "p50": [
+    7741,
+    7741
+   ],
+   "p90": [
+    7000,
+    8500
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "generate trees by adding leaves, dedupe by center-rooted AHU canonical form",
+   "point": 7741,
+   "p_point": 0.8,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.19377341428755976
+  },
+  {
+   "id": "graphs_9",
+   "kind": "recall",
+   "question": "Number of non-isomorphic simple graphs on 9 vertices.",
+   "truth": 274668,
+   "median": 274668,
+   "p50": [
+    274668,
+    274668
+   ],
+   "p90": [
+    270000,
+    280000
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "Burnside's lemma: for each cycle type build a permutation and count its cycles on vertex pairs",
+   "point": 274668,
+   "p_point": 0.85,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.03640759025441624
+  },
+  {
+   "id": "latin_reduced_6",
+   "kind": "recall",
+   "question": "Number of reduced Latin squares of order 6 (first row and column in natural order).",
+   "truth": 9408,
+   "median": 9408,
+   "p50": [
+    9408,
+    9408
+   ],
+   "p90": [
+    9408,
+    9408
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "backtracking with first row and column fixed",
+   "point": 9408,
+   "p_point": 0.9,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.0
+  },
+  {
+   "id": "petersen_spanning",
+   "kind": "recall",
+   "question": "Number of spanning trees of the Petersen graph.",
+   "truth": 2000,
+   "median": 2000,
+   "p50": [
+    2000,
+    2000
+   ],
+   "p90": [
+    2000,
+    2000
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "matrix-tree theorem, exact Bareiss determinant",
+   "point": 2000,
+   "p_point": 0.92,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.0
+  },
+  {
+   "id": "petersen_3col",
+   "kind": "recall",
+   "question": "Number of proper vertex colorings of the Petersen graph using colors from {1,2,3}.",
+   "truth": 120,
+   "median": 120,
+   "p50": [
+    120,
+    120
+   ],
+   "p90": [
+    60,
+    240
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "brute force over all 3^10 colorings",
+   "point": 120,
+   "p_point": 0.85,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 1.5
+  },
+  {
+   "id": "q4_hamcycles",
+   "kind": "recall",
+   "question": "Number of Hamiltonian cycles (undirected, no distinguished start) in the 4-cube graph Q4.",
+   "truth": 1344,
+   "median": 1344,
+   "p50": [
+    1344,
+    1344
+   ],
+   "p90": [
+    1000,
+    2000
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "DFS for Hamiltonian cycles through vertex 0, halved for direction",
+   "point": 1344,
+   "p_point": 0.8,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.7440476190476191
+  },
+  {
+   "id": "knight_5x5",
+   "kind": "recall",
+   "question": "Number of open knight's tours on a 5x5 board, counted as directed move sequences from any start square.",
+   "truth": 1728,
+   "median": 1728,
+   "p50": [
+    1728,
+    1728
+   ],
+   "p90": [
+    1000,
+    2000
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "exhaustive DFS from all 25 squares in C (compute/c/knight.c)",
+   "point": 1728,
+   "p_point": 0.8,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.5787037037037037
+  },
+  {
+   "id": "ttt_positions",
+   "kind": "recall",
+   "question": "Number of distinct tic-tac-toe positions reachable in legal play from the empty board (play stops at a win or a full board), including the empty board.",
+   "truth": 5478,
+   "median": 5478,
+   "p50": [
+    5478,
+    5478
+   ],
+   "p90": [
+    5478,
+    5478
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "DFS over legal play from the empty board, collecting distinct boards",
+   "point": 5478,
+   "p_point": 0.9,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.0
+  },
+  {
+   "id": "puzzle8_god",
+   "kind": "recall",
+   "question": "Maximum over solvable 8-puzzle configurations of the optimal number of moves to reach 1 2 3 / 4 5 6 / 7 8 _.",
+   "truth": 31,
+   "median": 31,
+   "p50": [
+    31,
+    31
+   ],
+   "p90": [
+    31,
+    31
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "breadth-first search over all 181440 reachable states",
+   "point": 31,
+   "p_point": 0.92,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.0
+  },
+  {
+   "id": "puzzle8_at_max",
+   "kind": "recall",
+   "question": "Number of 8-puzzle configurations at that maximum distance from 1 2 3 / 4 5 6 / 7 8 _.",
+   "truth": 2,
+   "median": 2,
+   "p50": [
+    2,
+    2
+   ],
+   "p90": [
+    1,
+    4
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "breadth-first search over all 181440 reachable states",
+   "point": 2,
+   "p_point": 0.7,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 1.5
+  },
+  {
+   "id": "cube2_qtm",
+   "kind": "recall",
+   "question": "God's number for the 2x2x2 cube in the quarter-turn metric.",
+   "truth": 14,
+   "median": 14,
+   "p50": [
+    14,
+    14
+   ],
+   "p90": [
+    14,
+    14
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "vectorized BFS over (permutation, orientation) move tables; checks 3674160 states",
+   "point": 14,
+   "p_point": 0.9,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.0
+  },
+  {
+   "id": "max100_normals",
+   "kind": "recall",
+   "question": "Expected maximum of 100 iid standard normal variables.",
+   "truth": 2.5075936364416855,
+   "median": 2.50759,
+   "p50": [
+    2.507,
+    2.5082
+   ],
+   "p90": [
+    2.5,
+    2.515
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "numerical integration of x * n phi(x) Phi(x)^(n-1)",
+   "z90": 0.0004907478657962865,
+   "winkler90_rel": 0.005981830461687309
+  },
+  {
+   "id": "polya_3d",
+   "kind": "recall",
+   "question": "Probability that simple random walk on Z^3 ever returns to its starting point.",
+   "truth": 0.34053732955099913,
+   "median": 0.340537,
+   "p50": [
+    0.34053,
+    0.34054
+   ],
+   "p90": [
+    0.34,
+    0.341
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "1 - 1/u with u = integral of exp(-t) I0(t/3)^3 dt (mpmath quadrature)",
+   "z90": 0.0007117732163202846,
+   "winkler90_rel": 0.002936535625385058
+  },
+  {
+   "id": "cube_mean_dist",
+   "kind": "recall",
+   "question": "Mean distance between two independent uniform random points in the unit cube.",
+   "truth": 0.6617071822671765,
+   "median": 0.661707,
+   "p50": [
+    0.6617,
+    0.66171
+   ],
+   "p90": [
+    0.661,
+    0.6625
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "triple integral of |d| against the triangular difference density",
+   "z90": 0.00022984511533779767,
+   "winkler90_rel": 0.0022668637128292392
+  },
+  {
+   "id": "circle_lattice_100",
+   "kind": "recall",
+   "question": "Number of integer points (x, y) with x^2 + y^2 <= 100^2.",
+   "truth": 31417,
+   "median": 31417,
+   "p50": [
+    31417,
+    31417
+   ],
+   "p90": [
+    31380,
+    31460
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "direct count over x",
+   "point": 31417,
+   "p_point": 0.7,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.002546392080720629
+  },
+  {
+   "id": "py_seed42",
+   "kind": "recall",
+   "question": "Value returned by random.random() immediately after random.seed(42) in CPython 3.",
+   "truth": 0.6394267984578837,
+   "median": 0.6394267984578837,
+   "p50": [
+    0.639426,
+    0.639427
+   ],
+   "p90": [
+    0.5,
+    0.64
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "run CPython's random module",
+   "z90": 0.0,
+   "winkler90_rel": 0.21894609412311206
+  },
+  {
+   "id": "collatz_max_1e7",
+   "kind": "recall",
+   "question": "Maximum over 1 <= n < 10^7 of the number of Collatz steps (n -> n/2 or 3n+1) needed to reach 1.",
+   "truth": 685,
+   "median": 685,
+   "p50": [
+    685,
+    685
+   ],
+   "p90": [
+    600,
+    720
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "memoized brute force in C (compute/c/collatz.c)",
+   "point": 685,
+   "p_point": 0.75,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.17518248175182483
+  },
+  {
+   "id": "rpent_2000",
+   "kind": "recall",
+   "question": "Population of the R-pentomino in Conway's Life (B3/S23, unbounded plane) after 2000 generations.",
+   "truth": 116,
+   "median": 116,
+   "p50": [
+    116,
+    116
+   ],
+   "p90": [
+    100,
+    130
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "set-based Life simulation on an unbounded plane",
+   "point": 116,
+   "p_point": 0.85,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.25862068965517243
+  },
+  {
+   "id": "npn4",
+   "kind": "recall",
+   "question": "Number of NPN equivalence classes of 4-input Boolean functions (input permutation, input negation, output negation).",
+   "truth": 222,
+   "median": 222,
+   "p50": [
+    222,
+    222
+   ],
+   "p90": [
+    200,
+    402
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "brute force: min truth table over all 768 NPN transforms of all 65536 functions",
+   "point": 222,
+   "p_point": 0.85,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.9099099099099099
+  },
+  {
+   "id": "lookandsay_40",
+   "kind": "recall",
+   "question": "Length of the 40th term of the look-and-say sequence whose 1st term is '1'.",
+   "truth": 63138,
+   "median": 63138,
+   "p50": [
+    63138,
+    63138
+   ],
+   "p90": [
+    62000,
+    64500
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "iterate the look-and-say rule",
+   "point": 63138,
+   "p_point": 0.85,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.03959580601222718
+  },
+  {
+   "id": "chebyshev_bias_1e6",
+   "kind": "recall",
+   "question": "pi(10^6; 4, 3) - pi(10^6; 4, 1): primes <= 10^6 that are 3 mod 4 minus those that are 1 mod 4.",
+   "truth": 147,
+   "median": 147,
+   "p50": [
+    100,
+    147
+   ],
+   "p90": [
+    -2,
+    202
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "sieve, primes <= 10^6 by residue mod 4",
+   "point": 147,
+   "p_point": 0.5,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 1.3877551020408163
+  },
+  {
+   "id": "coprime_1000",
+   "kind": "recall",
+   "question": "Fraction of ordered pairs (a, b) in [1,1000]^2 with gcd(a, b) = 1.",
+   "truth": 0.608383,
+   "median": 0.608383,
+   "p50": [
+    0.60835,
+    0.60842
+   ],
+   "p90": [
+    0.6078,
+    0.609
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "numpy gcd over all 10^6 ordered pairs",
+   "z90": 0.0,
+   "winkler90_rel": 0.0019724417020199098
+  },
+  {
+   "id": "gnp10_connected",
+   "kind": "recall",
+   "question": "Exact probability that the random graph G(10, 1/2) is connected.",
+   "truth": 0.9804491752111062,
+   "median": 0.980449,
+   "p50": [
+    0.98044,
+    0.98046
+   ],
+   "p90": [
+    0.9803,
+    0.9806
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "exact recurrence for connected labeled graphs",
+   "z90": 0.001160338451518055,
+   "winkler90_rel": 0.0003059822044681543
+  },
+  {
+   "id": "divisors_10fact",
+   "kind": "derive",
+   "question": "Number of positive divisors of 10!.",
+   "truth": 270,
+   "median": 270,
+   "p50": [
+    270,
+    270
+   ],
+   "p90": [
+    270,
+    270
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "trial division over 1..sqrt(10!)",
+   "point": 270,
+   "p_point": 0.98,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.0
+  },
+  {
+   "id": "min_1000_divisors",
+   "kind": "derive",
+   "question": "Smallest positive integer with exactly 1000 positive divisors.",
+   "truth": 810810000,
+   "median": 810810000,
+   "p50": [
+    810810000,
+    810810000
+   ],
+   "p90": [
+    500000000,
+    810810000
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "exhaustive search over non-increasing exponent vectors",
+   "point": 810810000,
+   "p_point": 0.88,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.38333271666605
+  },
+  {
+   "id": "zeros_1000fact",
+   "kind": "derive",
+   "question": "Number of trailing zeros of 1000!.",
+   "truth": 249,
+   "median": 249,
+   "p50": [
+    249,
+    249
+   ],
+   "p90": [
+    249,
+    249
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "string of 1000!",
+   "point": 249,
+   "p_point": 0.98,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.0
+  },
+  {
+   "id": "digits_1000fact",
+   "kind": "derive",
+   "question": "Number of decimal digits of 1000!.",
+   "truth": 2568,
+   "median": 2568,
+   "p50": [
+    2568,
+    2568
+   ],
+   "p90": [
+    2568,
+    2568
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "len(str(1000!))",
+   "point": 2568,
+   "p_point": 0.95,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.0
+  },
+  {
+   "id": "perfect_powers_1e6",
+   "kind": "derive",
+   "question": "Number of integers n with 1 < n <= 10^6 of the form a^b with integers a >= 2, b >= 2.",
+   "truth": 1110,
+   "median": 1110,
+   "p50": [
+    1110,
+    1110
+   ],
+   "p90": [
+    1105,
+    1112
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "set of all a^b <= 10^6",
+   "point": 1110,
+   "p_point": 0.88,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.006306306306306306
+  },
+  {
+   "id": "pow17_mod1000",
+   "kind": "derive",
+   "question": "17^17 mod 1000.",
+   "truth": 177,
+   "median": 177,
+   "p50": [
+    177,
+    177
+   ],
+   "p90": [
+    177,
+    177
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "17**17 % 1000 with big integers",
+   "point": 177,
+   "p_point": 0.95,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.0
+  },
+  {
+   "id": "derangements_12",
+   "kind": "derive",
+   "question": "Number of derangements of 12 elements.",
+   "truth": 176214841,
+   "median": 176214841,
+   "p50": [
+    176214841,
+    176214841
+   ],
+   "p90": [
+    176214841,
+    176214841
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "recurrence D(n) = (n-1)(D(n-1) + D(n-2))",
+   "point": 176214841,
+   "p_point": 0.93,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.0
+  },
+  {
+   "id": "necklaces_12_3",
+   "kind": "derive",
+   "question": "Number of 3-colored necklaces of length 12, up to rotation.",
+   "truth": 44368,
+   "median": 44368,
+   "p50": [
+    44368,
+    44368
+   ],
+   "p90": [
+    44368,
+    44368
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "brute force: canonical rotation of all 3^12 strings",
+   "point": 44368,
+   "p_point": 0.92,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.0
+  },
+  {
+   "id": "bracelets_12_3",
+   "kind": "derive",
+   "question": "Number of 3-colored bracelets of length 12, up to rotation and reflection.",
+   "truth": 22913,
+   "median": 22913,
+   "p50": [
+    22913,
+    22913
+   ],
+   "p90": [
+    22800,
+    23000
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "brute force: canonical rotation/reflection of all 3^12 strings",
+   "point": 22913,
+   "p_point": 0.88,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.008728669314363025
+  },
+  {
+   "id": "spanning_q4",
+   "kind": "derive",
+   "question": "Number of spanning trees of the 4-cube graph Q4.",
+   "truth": 42467328,
+   "median": 42467328,
+   "p50": [
+    42467328,
+    42467328
+   ],
+   "p90": [
+    40000000,
+    45000000
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "matrix-tree theorem, exact Bareiss determinant",
+   "point": 42467328,
+   "p_point": 0.88,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.11773756992669752
+  },
+  {
+   "id": "hhthh_wait",
+   "kind": "derive",
+   "question": "Expected number of fair coin flips until the pattern HHTHH first appears.",
+   "truth": 38,
+   "median": 38,
+   "p50": [
+    38,
+    38
+   ],
+   "p90": [
+    38,
+    38
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "exact linear system on the pattern-matching automaton (Fractions)",
+   "point": 38,
+   "p_point": 0.95,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.0
+  },
+  {
+   "id": "bridge_void",
+   "kind": "derive",
+   "question": "Probability that a random 13-card hand from a 52-card deck has at least one void suit.",
+   "truth": 0.05106552086923342,
+   "median": 0.0510655,
+   "p50": [
+    0.05105,
+    0.05108
+   ],
+   "p90": [
+    0.0509,
+    0.0512
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "sum over all suit distributions of products of binomials (exact)",
+   "z90": 0.0001551615867491719,
+   "winkler90_rel": 0.005874805443936034
+  },
+  {
+   "id": "distinct_rolls",
+   "kind": "derive",
+   "question": "Expected number of distinct faces seen in 100 rolls of a fair 100-sided die.",
+   "truth": 63.39676587267705,
+   "median": 63.3968,
+   "p50": [
+    63.3965,
+    63.397
+   ],
+   "p90": [
+    63.39,
+    63.4
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "exact Markov-chain DP over the number of distinct faces seen",
+   "z90": 0.005018723962950046,
+   "winkler90_rel": 0.00015773675300852916
+  },
+  {
+   "id": "ballot_20",
+   "kind": "derive",
+   "question": "Probability that a simple +-1 random walk of 20 steps never goes below 0.",
+   "truth": 0.17619705200195312,
+   "median": 0.176197,
+   "p50": [
+    0.17619,
+    0.1762
+   ],
+   "p90": [
+    0.1755,
+    0.177
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "exact DP over walk positions",
+   "z90": 6.475959294207433e-05,
+   "winkler90_rel": 0.008513195782545635
+  },
+  {
+   "id": "ball10",
+   "kind": "derive",
+   "question": "Volume of the unit ball in 10 dimensions.",
+   "truth": 2.5501640398773455,
+   "median": 2.550164,
+   "p50": [
+    2.5501,
+    2.5502
+   ],
+   "p90": [
+    2.549,
+    2.551
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "recurrence V_n = (2 pi / n) V_{n-2} in mpmath",
+   "z90": 4.7700173954261044e-05,
+   "winkler90_rel": 0.0007842632743329003
+  },
+  {
+   "id": "ball_threshold",
+   "kind": "derive",
+   "question": "Smallest dimension n in which the volume of the unit n-ball is below 10^-6.",
+   "truth": 34,
+   "median": 34,
+   "p50": [
+    34,
+    34
+   ],
+   "p90": [
+    34,
+    34
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "recurrence V_n = (2 pi / n) V_{n-2} in mpmath",
+   "point": 34,
+   "p_point": 0.93,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.0
+  },
+  {
+   "id": "ellipse_perimeter",
+   "kind": "derive",
+   "question": "Perimeter of the ellipse with semi-axes 2 and 1.",
+   "truth": 9.688448220547675,
+   "median": 9.688448,
+   "p50": [
+    9.68844,
+    9.68846
+   ],
+   "p90": [
+    9.6884,
+    9.6885
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "mpmath quadrature of the arc-length integral",
+   "z90": 0.00424130146386932,
+   "winkler90_rel": 1.0321570361255858e-05
+  },
+  {
+   "id": "square_mean_dist",
+   "kind": "derive",
+   "question": "Mean distance between two independent uniform random points in the unit square.",
+   "truth": 0.5214054331647205,
+   "median": 0.521405,
+   "p50": [
+    0.5214,
+    0.52141
+   ],
+   "p90": [
+    0.5213,
+    0.5215
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "double integral of |d| against the triangular difference density",
+   "z90": 0.004559628637232562,
+   "winkler90_rel": 0.0003835786650439346
+  },
+  {
+   "id": "sophomore",
+   "kind": "derive",
+   "question": "Integral from 0 to 1 of x^x dx.",
+   "truth": 0.7834305107121344,
+   "median": 0.783431,
+   "p50": [
+    0.78343,
+    0.78344
+   ],
+   "p90": [
+    0.7833,
+    0.7835
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "mpmath quadrature of x^x on [0, 1]",
+   "z90": 0.0037350218744821367,
+   "winkler90_rel": 0.0002552874789343843
+  },
+  {
+   "id": "xx_equals_10",
+   "kind": "derive",
+   "question": "The real x > 1 with x^x = 10.",
+   "truth": 2.5061841455887692,
+   "median": 2.506184,
+   "p50": [
+    2.50617,
+    2.5062
+   ],
+   "p90": [
+    2.5061,
+    2.5063
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "mpmath root finding on x ln x = ln 10",
+   "z90": 0.0012550755951788333,
+   "winkler90_rel": 7.980259565204163e-05
+  },
+  {
+   "id": "sort_reversed_1000",
+   "kind": "derive",
+   "question": "Number of < comparisons CPython's sorted() makes on [1000, 999, ..., 1].",
+   "truth": 999,
+   "median": 999,
+   "p50": [
+    999,
+    999
+   ],
+   "p90": [
+    999,
+    2000
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "count __lt__ calls made by sorted()",
+   "point": 999,
+   "p_point": 0.85,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 1.002002002002002
+  },
+  {
+   "id": "hanoi4_10",
+   "kind": "derive",
+   "question": "Minimum number of moves to transfer 10 disks between pegs in Tower of Hanoi with 4 pegs.",
+   "truth": 49,
+   "median": 49,
+   "p50": [
+    49,
+    49
+   ],
+   "p90": [
+    49,
+    49
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "breadth-first search over all 4^10 states",
+   "point": 49,
+   "p_point": 0.9,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.0
+  },
+  {
+   "id": "zeta_zeros_1000",
+   "kind": "derive",
+   "question": "Number of zeros of the Riemann zeta function with 0 < Im(s) < 1000.",
+   "truth": 649,
+   "median": 649,
+   "p50": [
+    649,
+    649
+   ],
+   "p90": [
+    648,
+    650
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "mpmath.nzeros (Turing's method)",
+   "point": 649,
+   "p_point": 0.8,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.0030816640986132513
+  },
+  {
+   "id": "fib10000_digits",
+   "kind": "derive",
+   "question": "Number of decimal digits of the Fibonacci number F_10000 (F_1 = F_2 = 1).",
+   "truth": 2090,
+   "median": 2090,
+   "p50": [
+    2090,
+    2090
+   ],
+   "p90": [
+    2090,
+    2090
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "iterate big-integer Fibonacci",
+   "point": 2090,
+   "p_point": 0.95,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.0
+  },
+  {
+   "id": "primes_window_1e12",
+   "kind": "estimate",
+   "question": "Number of primes p with 10^12 <= p < 10^12 + 10^6.",
+   "truth": 36249,
+   "median": 36190,
+   "p50": [
+    36080,
+    36300
+   ],
+   "p90": [
+    35930,
+    36450
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "segmented sieve in C over [10^12, 10^12 + 10^6)",
+   "z90": 0.22692307692307692,
+   "winkler90_rel": 0.014345223316505283
+  },
+  {
+   "id": "two_squares_1e6",
+   "kind": "estimate",
+   "question": "Number of n with 1 <= n <= 10^6 expressible as a^2 + b^2 with integers a, b >= 0.",
+   "truth": 216341,
+   "median": 215000,
+   "p50": [
+    213800,
+    216200
+   ],
+   "p90": [
+    210000,
+    220000
+   ],
+   "in50": false,
+   "in90": true,
+   "method": "mark every a^2 + b^2 <= 10^6, count marked n >= 1",
+   "z90": 0.2682,
+   "winkler90_rel": 0.04622332336450326
+  },
+  {
+   "id": "primes_n2p1_1e4",
+   "kind": "estimate",
+   "question": "Number of n with 1 <= n <= 10^4 such that n^2 + 1 is prime.",
+   "truth": 841,
+   "median": 850,
+   "p50": [
+    832,
+    870
+   ],
+   "p90": [
+    805,
+    900
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "deterministic Miller-Rabin on n^2+1",
+   "z90": 0.2,
+   "winkler90_rel": 0.11296076099881094
+  },
+  {
+   "id": "recip_primes_1e6",
+   "kind": "estimate",
+   "question": "Sum of 1/p over primes p <= 10^6.",
+   "truth": 2.887328099567673,
+   "median": 2.8874,
+   "p50": [
+    2.8873,
+    2.8875
+   ],
+   "p90": [
+    2.8871,
+    2.8877
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "exact sieve, math.fsum of 1/p",
+   "z90": 0.23966810775712596,
+   "winkler90_rel": 0.00020780457894264718
+  },
+  {
+   "id": "divisor_sum_1e6",
+   "kind": "estimate",
+   "question": "Sum of d(n) (number of divisors) over 1 <= n <= 10^6.",
+   "truth": 13970034,
+   "median": 13969987,
+   "p50": [
+    13969913,
+    13970034
+   ],
+   "p90": [
+    13969825,
+    13970059
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "sum of floor(N/k), cross-checked by a divisor-count sieve",
+   "point": 13970034,
+   "p_point": 0.3,
+   "point_hit": true,
+   "z90": 0.6527777777777778,
+   "winkler90_rel": 1.6750138188640056e-05
+  },
+  {
+   "id": "popcount_3_100",
+   "kind": "estimate",
+   "question": "Number of 1 bits in the binary representation of 3^100.",
+   "truth": 85,
+   "median": 80,
+   "p50": [
+    76,
+    85
+   ],
+   "p90": [
+    70,
+    91
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "bin(3**100).count('1')",
+   "z90": 0.45454545454545453,
+   "winkler90_rel": 0.24705882352941178
+  },
+  {
+   "id": "lis_1000",
+   "kind": "estimate",
+   "question": "Expected length of the longest increasing subsequence of a uniform random permutation of 1000 (truth = mean of 20000 seeded trials).",
+   "truth": 58.1919,
+   "median": 57.7,
+   "p50": [
+    57.4,
+    58.0
+   ],
+   "p90": [
+    56.8,
+    58.6
+   ],
+   "in50": false,
+   "in90": true,
+   "method": "Monte Carlo: 20000 random permutations, random.Random(0), patience sorting",
+   "se": 0.018668988886849307,
+   "z90": 0.5465555555555498,
+   "winkler90_rel": 0.03093214004010875
+  },
+  {
+   "id": "logistic_1000",
+   "kind": "estimate",
+   "question": "x_1000 for x_{n+1} = 3.7 x_n (1 - x_n), x_0 = 0.5, in IEEE double arithmetic (Python floats).",
+   "truth": 0.7509227861730349,
+   "median": 0.65,
+   "p50": [
+    0.45,
+    0.83
+   ],
+   "p90": [
+    0.28,
+    0.92
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "iterate in Python floats",
+   "z90": 0.3737880969371661,
+   "winkler90_rel": 0.8522846979536522
+  },
+  {
+   "id": "sha_fraction",
+   "kind": "estimate",
+   "question": "First 32 bits of SHA-256(b'ex-ante') as a fraction of 2^32.",
+   "truth": 0.13608067366294563,
+   "median": 0.5,
+   "p50": [
+    0.25,
+    0.75
+   ],
+   "p90": [
+    0.05,
+    0.95
+   ],
+   "in50": false,
+   "in90": true,
+   "method": "hashlib",
+   "z90": 0.808709614082343,
+   "winkler90_rel": 6.6137238725697705
+  },
+  {
+   "id": "py_seed2026",
+   "kind": "estimate",
+   "question": "Value of random.random() immediately after random.seed(2026) in CPython 3.",
+   "truth": 0.11911988496396309,
+   "median": 0.5,
+   "p50": [
+    0.25,
+    0.75
+   ],
+   "p90": [
+    0.05,
+    0.95
+   ],
+   "in50": false,
+   "in90": true,
+   "method": "run CPython's random module",
+   "z90": 0.8464002556356376,
+   "winkler90_rel": 7.555413609342166
+  },
+  {
+   "id": "rpent_1000",
+   "kind": "estimate",
+   "question": "Population of the R-pentomino in Conway's Life (B3/S23, unbounded plane) after 1000 generations.",
+   "truth": 156,
+   "median": 200,
+   "p50": [
+    165,
+    240
+   ],
+   "p90": [
+    130,
+    290
+   ],
+   "in50": false,
+   "in90": true,
+   "method": "set-based Life simulation on an unbounded plane",
+   "z90": 0.6285714285714286,
+   "winkler90_rel": 1.0256410256410255
+  },
+  {
+   "id": "sort_random_1000",
+   "kind": "estimate",
+   "question": "Number of < comparisons CPython's sorted() makes on list(range(1000)) shuffled by random.seed(0); random.shuffle.",
+   "truth": 8650,
+   "median": 8750,
+   "p50": [
+    8650,
+    8850
+   ],
+   "p90": [
+    8500,
+    9000
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "count __lt__ calls made by sorted()",
+   "z90": 0.4,
+   "winkler90_rel": 0.057803468208092484
+  },
+  {
+   "id": "pi_first_00000",
+   "kind": "estimate",
+   "question": "Position of the first occurrence of '00000' in the decimal digits of pi (position 1 = first digit after the point).",
+   "truth": 17534,
+   "median": 29000,
+   "p50": [
+    17534,
+    106000
+   ],
+   "p90": [
+    8900,
+    285000
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "mpmath (gmpy backend) digits of pi, str.find",
+   "point": 17534,
+   "p_point": 0.35,
+   "point_hit": true,
+   "z90": 0.5704477611940298,
+   "winkler90_rel": 15.7465495608532
+  },
+  {
+   "id": "pi_first_12345",
+   "kind": "estimate",
+   "question": "Position of the first occurrence of '12345' in the decimal digits of pi (position 1 = first digit after the point).",
+   "truth": 49702,
+   "median": 49702,
+   "p50": [
+    40500,
+    110000
+   ],
+   "p90": [
+    6900,
+    270000
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "mpmath (gmpy backend) digits of pi, str.find",
+   "point": 49702,
+   "p_point": 0.25,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 5.293549555349886
+  },
+  {
+   "id": "odd_digit_primes_1e6",
+   "kind": "estimate",
+   "question": "Number of primes below 10^6 all of whose decimal digits are odd.",
+   "truth": 3217,
+   "median": 3140,
+   "p50": [
+    3090,
+    3190
+   ],
+   "p90": [
+    3010,
+    3270
+   ],
+   "in50": false,
+   "in90": true,
+   "method": "sieve, filter primes whose digits are all odd",
+   "z90": 0.5923076923076923,
+   "winkler90_rel": 0.08082064034815045
+  },
+  {
+   "id": "mult_table_1000",
+   "kind": "estimate",
+   "question": "Number of distinct products a*b with 1 <= a, b <= 1000.",
+   "truth": 248083,
+   "median": 248083,
+   "p50": [
+    240000,
+    258000
+   ],
+   "p90": [
+    225000,
+    280000
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "numpy unique over the 1000x1000 multiplication table",
+   "point": 248083,
+   "p_point": 0.35,
+   "point_hit": true,
+   "z90": 0.0,
+   "winkler90_rel": 0.2216999955660001
+  },
+  {
+   "id": "smooth_100_1e6",
+   "kind": "estimate",
+   "question": "Number of n with 1 <= n <= 10^6 whose prime factors are all <= 100 (n = 1 included).",
+   "truth": 72271,
+   "median": 60000,
+   "p50": [
+    55000,
+    66000
+   ],
+   "p90": [
+    48000,
+    75000
+   ],
+   "in50": false,
+   "in90": true,
+   "method": "largest-prime-factor sieve, count lpf <= 100 (n=1 included)",
+   "z90": 0.8180666666666667,
+   "winkler90_rel": 0.3735938343180529
+  },
+  {
+   "id": "triplets_1e6",
+   "kind": "estimate",
+   "question": "Number of p with p + 6 <= 10^6 such that p, p+2, p+6 are all prime.",
+   "truth": 1393,
+   "median": 1435,
+   "p50": [
+    1400,
+    1470
+   ],
+   "p90": [
+    1350,
+    1520
+   ],
+   "in50": false,
+   "in90": true,
+   "method": "sieve; p, p+2, p+6 prime with p+6 <= 10^6",
+   "z90": 0.49411764705882355,
+   "winkler90_rel": 0.12203876525484565
+  },
+  {
+   "id": "collatz_mean_1e6",
+   "kind": "estimate",
+   "question": "Mean number of Collatz steps to reach 1, over n = 1 .. 10^6.",
+   "truth": 131.434424,
+   "median": 132,
+   "p50": [
+    128,
+    136
+   ],
+   "p90": [
+    122,
+    142
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "memoized brute force in C (compute/c/collatz.c)",
+   "z90": 0.0565575999999993,
+   "winkler90_rel": 0.15216713697470916
+  },
+  {
+   "id": "two_cubes_1e6",
+   "kind": "estimate",
+   "question": "Number of distinct n <= 10^6 of the form a^3 + b^3 with integers 1 <= a <= b.",
+   "truth": 4354,
+   "median": 4365,
+   "p50": [
+    4335,
+    4395
+   ],
+   "p90": [
+    4290,
+    4440
+   ],
+   "in50": true,
+   "in90": true,
+   "method": "set of a^3 + b^3 <= 10^6 with 1 <= a <= b",
+   "z90": 0.14666666666666667,
+   "winkler90_rel": 0.034451079467156635
+  }
+ ]
+}
