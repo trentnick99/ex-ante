@@ -1,0 +1,430 @@
+{
+ "answers": {
+  "pi_1e7": {
+   "value": 664579,
+   "method": "numpy sieve of Eratosthenes",
+   "seconds": 0.04
+  },
+  "prime_1e6th": {
+   "value": 15485863,
+   "method": "sieve to 1.6e7, index 999999",
+   "seconds": 0.07
+  },
+  "pi_2_32": {
+   "value": 203280221,
+   "method": "segmented odd-only sieve in C (compute/c/primecount.c)",
+   "seconds": 10.43
+  },
+  "twin_1e6": {
+   "value": 8169,
+   "method": "sieve; count p with p, p+2 prime and p+2 <= 10^6",
+   "seconds": 0.01
+  },
+  "carmichael_1e6": {
+   "value": 43,
+   "method": "smallest-prime-factor sieve + Korselt's criterion",
+   "seconds": 0.67
+  },
+  "mertens_1e6": {
+   "value": 212,
+   "method": "linear sieve for the Mobius function, then sum",
+   "seconds": 0.22
+  },
+  "squarefree_1e6": {
+   "value": 607926,
+   "method": "mark multiples of p^2, count the rest (independent of Mobius)",
+   "seconds": 0.0
+  },
+  "digitsum_3_100": {
+   "value": 153,
+   "method": "big-integer arithmetic",
+   "seconds": 0.0
+  },
+  "lpf_2_64_plus_1": {
+   "value": 67280421310721,
+   "method": "Pollard-Brent rho + deterministic Miller-Rabin, product checked",
+   "seconds": 0.0
+  },
+  "palprimes_7": {
+   "value": 668,
+   "method": "generate all 7-digit palindromes, test with sieve to 10^7",
+   "seconds": 0.0
+  },
+  "maxgap_1e6": {
+   "value": 114,
+   "method": "max difference of consecutive primes below 10^6",
+   "seconds": 0.0
+  },
+  "partitions_200": {
+   "value": 3972999029388,
+   "method": "coin-change DP over parts 1..200",
+   "seconds": 0.0
+  },
+  "catalan_20": {
+   "value": 6564120420,
+   "method": "convolution recurrence C_{n+1} = sum C_i C_{n-i}",
+   "seconds": 0.0
+  },
+  "bell_15": {
+   "value": 1382958545,
+   "method": "Bell triangle (B_0 = 1)",
+   "seconds": 0.0
+  },
+  "domino_8x8": {
+   "value": 12988816,
+   "method": "broken-profile dynamic programming (independent of Kasteleyn's formula)",
+   "seconds": 0.0
+  },
+  "queens_12": {
+   "value": 14200,
+   "method": "bitmask backtracking",
+   "seconds": 0.27
+  },
+  "saw_14": {
+   "value": 2374444,
+   "method": "depth-first enumeration in C (compute/c/saw.c)",
+   "seconds": 0.02
+  },
+  "trees_15": {
+   "value": 7741,
+   "method": "generate trees by adding leaves, dedupe by center-rooted AHU canonical form",
+   "seconds": 1.77
+  },
+  "graphs_9": {
+   "value": 274668,
+   "method": "Burnside's lemma: for each cycle type build a permutation and count its cycles on vertex pairs",
+   "seconds": 0.0
+  },
+  "latin_reduced_6": {
+   "value": 9408,
+   "method": "backtracking with first row and column fixed",
+   "seconds": 0.16
+  },
+  "petersen_spanning": {
+   "value": 2000,
+   "method": "matrix-tree theorem, exact Bareiss determinant",
+   "seconds": 0.0
+  },
+  "petersen_3col": {
+   "value": 120,
+   "method": "brute force over all 3^10 colorings",
+   "seconds": 0.04
+  },
+  "q4_hamcycles": {
+   "value": 1344,
+   "method": "DFS for Hamiltonian cycles through vertex 0, halved for direction",
+   "seconds": 0.04
+  },
+  "knight_5x5": {
+   "value": 1728,
+   "method": "exhaustive DFS from all 25 squares in C (compute/c/knight.c)",
+   "seconds": 0.52
+  },
+  "ttt_positions": {
+   "value": 5478,
+   "method": "DFS over legal play from the empty board, collecting distinct boards",
+   "seconds": 0.01
+  },
+  "puzzle8_god": {
+   "value": 31,
+   "method": "breadth-first search over all 181440 reachable states",
+   "seconds": 0.29
+  },
+  "puzzle8_at_max": {
+   "value": 2,
+   "method": "breadth-first search over all 181440 reachable states",
+   "seconds": 0.24
+  },
+  "cube2_qtm": {
+   "value": 14,
+   "method": "vectorized BFS over (permutation, orientation) move tables; checks 3674160 states",
+   "seconds": 1.07
+  },
+  "max100_normals": {
+   "value": 2.5075936364416855,
+   "method": "numerical integration of x * n phi(x) Phi(x)^(n-1)",
+   "seconds": 0.03
+  },
+  "polya_3d": {
+   "value": 0.34053732955099913,
+   "method": "1 - 1/u with u = integral of exp(-t) I0(t/3)^3 dt (mpmath quadrature)",
+   "seconds": 0.57
+  },
+  "cube_mean_dist": {
+   "value": 0.6617071822671765,
+   "method": "triple integral of |d| against the triangular difference density",
+   "seconds": 0.13
+  },
+  "circle_lattice_100": {
+   "value": 31417,
+   "method": "direct count over x",
+   "seconds": 0.0
+  },
+  "py_seed42": {
+   "value": 0.6394267984578837,
+   "method": "run CPython's random module",
+   "seconds": 0.0
+  },
+  "collatz_max_1e7": {
+   "value": 685,
+   "method": "memoized brute force in C (compute/c/collatz.c)",
+   "seconds": 0.15
+  },
+  "rpent_2000": {
+   "value": 116,
+   "method": "set-based Life simulation on an unbounded plane",
+   "seconds": 0.71
+  },
+  "npn4": {
+   "value": 222,
+   "method": "brute force: min truth table over all 768 NPN transforms of all 65536 functions",
+   "seconds": 1.01
+  },
+  "lookandsay_40": {
+   "value": 63138,
+   "method": "iterate the look-and-say rule",
+   "seconds": 0.07
+  },
+  "chebyshev_bias_1e6": {
+   "value": 147,
+   "method": "sieve, primes <= 10^6 by residue mod 4",
+   "seconds": 0.0
+  },
+  "coprime_1000": {
+   "value": 0.608383,
+   "method": "numpy gcd over all 10^6 ordered pairs",
+   "seconds": 0.04
+  },
+  "gnp10_connected": {
+   "value": 0.9804491752111062,
+   "method": "exact recurrence for connected labeled graphs",
+   "seconds": 0.0
+  },
+  "divisors_10fact": {
+   "value": 270,
+   "method": "trial division over 1..sqrt(10!)",
+   "seconds": 0.0
+  },
+  "min_1000_divisors": {
+   "value": 810810000,
+   "method": "exhaustive search over non-increasing exponent vectors",
+   "seconds": 0.0
+  },
+  "zeros_1000fact": {
+   "value": 249,
+   "method": "string of 1000!",
+   "seconds": 0.0
+  },
+  "digits_1000fact": {
+   "value": 2568,
+   "method": "len(str(1000!))",
+   "seconds": 0.0
+  },
+  "perfect_powers_1e6": {
+   "value": 1110,
+   "method": "set of all a^b <= 10^6",
+   "seconds": 0.0
+  },
+  "pow17_mod1000": {
+   "value": 177,
+   "method": "17**17 % 1000 with big integers",
+   "seconds": 0.0
+  },
+  "derangements_12": {
+   "value": 176214841,
+   "method": "recurrence D(n) = (n-1)(D(n-1) + D(n-2))",
+   "seconds": 0.0
+  },
+  "necklaces_12_3": {
+   "value": 44368,
+   "method": "brute force: canonical rotation of all 3^12 strings",
+   "seconds": 0.85
+  },
+  "bracelets_12_3": {
+   "value": 22913,
+   "method": "brute force: canonical rotation/reflection of all 3^12 strings",
+   "seconds": 0.98
+  },
+  "spanning_q4": {
+   "value": 42467328,
+   "method": "matrix-tree theorem, exact Bareiss determinant",
+   "seconds": 0.0
+  },
+  "hhthh_wait": {
+   "value": 38,
+   "method": "exact linear system on the pattern-matching automaton (Fractions)",
+   "seconds": 0.0
+  },
+  "bridge_void": {
+   "value": 0.05106552086923342,
+   "method": "sum over all suit distributions of products of binomials (exact)",
+   "seconds": 0.0
+  },
+  "distinct_rolls": {
+   "value": 63.39676587267705,
+   "method": "exact Markov-chain DP over the number of distinct faces seen",
+   "seconds": 0.03
+  },
+  "ballot_20": {
+   "value": 0.17619705200195312,
+   "method": "exact DP over walk positions",
+   "seconds": 0.0
+  },
+  "ball10": {
+   "value": 2.5501640398773455,
+   "method": "recurrence V_n = (2 pi / n) V_{n-2} in mpmath",
+   "seconds": 0.0
+  },
+  "ball_threshold": {
+   "value": 34,
+   "method": "recurrence V_n = (2 pi / n) V_{n-2} in mpmath",
+   "seconds": 0.0
+  },
+  "ellipse_perimeter": {
+   "value": 9.688448220547675,
+   "method": "mpmath quadrature of the arc-length integral",
+   "seconds": 0.01
+  },
+  "square_mean_dist": {
+   "value": 0.5214054331647205,
+   "method": "double integral of |d| against the triangular difference density",
+   "seconds": 0.01
+  },
+  "sophomore": {
+   "value": 0.7834305107121344,
+   "method": "mpmath quadrature of x^x on [0, 1]",
+   "seconds": 0.0
+  },
+  "xx_equals_10": {
+   "value": 2.5061841455887692,
+   "method": "mpmath root finding on x ln x = ln 10",
+   "seconds": 0.0
+  },
+  "sort_reversed_1000": {
+   "value": 999,
+   "method": "count __lt__ calls made by sorted()",
+   "seconds": 0.0
+  },
+  "hanoi4_10": {
+   "value": 49,
+   "method": "breadth-first search over all 4^10 states",
+   "seconds": 3.64
+  },
+  "zeta_zeros_1000": {
+   "value": 649,
+   "method": "mpmath.nzeros (Turing's method)",
+   "seconds": 0.02
+  },
+  "fib10000_digits": {
+   "value": 2090,
+   "method": "iterate big-integer Fibonacci",
+   "seconds": 0.0
+  },
+  "primes_window_1e12": {
+   "value": 36249,
+   "method": "segmented sieve in C over [10^12, 10^12 + 10^6)",
+   "seconds": 0.01
+  },
+  "two_squares_1e6": {
+   "value": 216341,
+   "method": "mark every a^2 + b^2 <= 10^6, count marked n >= 1",
+   "seconds": 0.01
+  },
+  "primes_n2p1_1e4": {
+   "value": 841,
+   "method": "deterministic Miller-Rabin on n^2+1",
+   "seconds": 0.03
+  },
+  "recip_primes_1e6": {
+   "value": 2.887328099567673,
+   "method": "exact sieve, math.fsum of 1/p",
+   "seconds": 0.01
+  },
+  "divisor_sum_1e6": {
+   "value": 13970034,
+   "method": "sum of floor(N/k), cross-checked by a divisor-count sieve",
+   "seconds": 1.65
+  },
+  "popcount_3_100": {
+   "value": 85,
+   "method": "bin(3**100).count('1')",
+   "seconds": 0.0
+  },
+  "lis_1000": {
+   "value": 58.1919,
+   "se": 0.018668988886849307,
+   "method": "Monte Carlo: 20000 random permutations, random.Random(0), patience sorting",
+   "seconds": 6.8
+  },
+  "logistic_1000": {
+   "value": 0.7509227861730349,
+   "method": "iterate in Python floats",
+   "seconds": 0.0
+  },
+  "sha_fraction": {
+   "value": 0.13608067366294563,
+   "method": "hashlib",
+   "seconds": 0.0
+  },
+  "py_seed2026": {
+   "value": 0.11911988496396309,
+   "method": "run CPython's random module",
+   "seconds": 0.0
+  },
+  "rpent_1000": {
+   "value": 156,
+   "method": "set-based Life simulation on an unbounded plane",
+   "seconds": 0.3
+  },
+  "sort_random_1000": {
+   "value": 8650,
+   "method": "count __lt__ calls made by sorted()",
+   "seconds": 0.0
+  },
+  "pi_first_00000": {
+   "value": 17534,
+   "method": "mpmath (gmpy backend) digits of pi, str.find",
+   "seconds": 0.6
+  },
+  "pi_first_12345": {
+   "value": 49702,
+   "method": "mpmath (gmpy backend) digits of pi, str.find",
+   "seconds": 0.0
+  },
+  "odd_digit_primes_1e6": {
+   "value": 3217,
+   "method": "sieve, filter primes whose digits are all odd",
+   "seconds": 0.02
+  },
+  "mult_table_1000": {
+   "value": 248083,
+   "method": "numpy unique over the 1000x1000 multiplication table",
+   "seconds": 0.01
+  },
+  "smooth_100_1e6": {
+   "value": 72271,
+   "method": "largest-prime-factor sieve, count lpf <= 100 (n=1 included)",
+   "seconds": 0.05
+  },
+  "triplets_1e6": {
+   "value": 1393,
+   "method": "sieve; p, p+2, p+6 prime with p+6 <= 10^6",
+   "seconds": 0.0
+  },
+  "collatz_mean_1e6": {
+   "value": 131.434424,
+   "method": "memoized brute force in C (compute/c/collatz.c)",
+   "seconds": 0.16
+  },
+  "two_cubes_1e6": {
+   "value": 4354,
+   "method": "set of a^3 + b^3 <= 10^6 with 1 <= a <= b",
+   "seconds": 0.0
+  }
+ },
+ "environment": {
+  "python": "3.13.18",
+  "implementation": "CPython",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39"
+ }
+}

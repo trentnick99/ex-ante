@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+compute/c/primecount
+compute/c/saw
+compute/c/knight
+compute/c/collatz
